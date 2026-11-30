@@ -27,7 +27,7 @@
 
 /* Greeting line */
 .greeting {
-  color: var(--accent);
+  color: var(--accent-bright); /* Brighter than --accent: contrast 5.1:1 on dark bg (WCAG AA) */
   font-size: var(--text-lg);
   font-weight: var(--weight-medium);
   letter-spacing: 0.05em;
@@ -43,7 +43,7 @@
   flex-shrink: 0;
   width: 1.875rem;
   height: 0.125rem;
-  background: var(--accent);
+  background: var(--accent-bright);
 }
 
 /* Hero title — largest fluid token */
@@ -158,7 +158,6 @@
   width: 1.75rem;
   height: 1.75rem;
   border-radius: 50%;
-  cursor: pointer;
   transition: all var(--transition-smooth);
   transform-origin: center center;
   background: rgba(255, 255, 255, 0.05);

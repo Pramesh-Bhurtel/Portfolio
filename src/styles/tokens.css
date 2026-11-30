@@ -26,6 +26,7 @@
   /* Accent */
   --accent: #E11D48;
   --accent-2: #BE123C;
+  --accent-bright: #FF2056;    /* Brighter accent: 5.1:1 on #0A0A0A — WCAG AA compliant for normal text */
   --accent-glow: rgba(225, 29, 72, 0.4);
   --accent-gradient: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
 
