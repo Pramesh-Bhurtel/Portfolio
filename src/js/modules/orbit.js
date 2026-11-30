@@ -1,29 +1,22 @@
 import { $$, prefersReducedMotion } from './dom.js';
 
+/** @type {ResizeObserver|null} Observer watching the avatar container for size changes. */
 let observer = null;
 
+/**
+ * @description Initializes the orbital icon animations around the hero avatar.
+ * Each `.orbit-wrapper` element is assigned a randomised start angle, orbit
+ * duration, and direction. Under `prefers-reduced-motion`, the icons are
+ * placed at static positions instead. A `ResizeObserver` recalculates orbit
+ * radii whenever the avatar container resizes.
+ * @returns {(() => void)|undefined} A cleanup function that disconnects the
+ *   ResizeObserver, or `undefined` if no `.orbit-wrapper` elements were found.
+ */
 export function initOrbitAnimations() {
   const wrappers = $$('.orbit-wrapper');
   if (!wrappers.length) return;
 
   const reducedMotion = prefersReducedMotion();
-
-  if (!document.getElementById('orbit-keyframes')) {
-    const style = document.createElement('style');
-    style.id = 'orbit-keyframes';
-    style.textContent = `
-      @keyframes universal-orbit {
-        from { transform: rotate(var(--start-angle)) translateX(var(--radius)) rotate(calc(-1 * var(--start-angle))); }
-        to { transform: rotate(calc(var(--start-angle) + 360deg)) translateX(var(--radius)) rotate(calc(-1 * (var(--start-angle) + 360deg))); }
-      }
-      @keyframes float-wiggle {
-        0%, 100% { transform: translate(var(--mag-x, 0px), var(--mag-y, 0px)) translateY(0) rotate(0) scale(1); }
-        33% { transform: translate(var(--mag-x, 0px), var(--mag-y, 0px)) translateY(-10px) rotate(2deg) scale(1.05); }
-        66% { transform: translate(var(--mag-x, 0px), var(--mag-y, 0px)) translateY(5px) rotate(-2deg) scale(0.95); }
-      }
-    `;
-    document.head.appendChild(style);
-  }
 
   wrappers.forEach((wrapper, index) => {
     const icon = wrapper.querySelector('.orbit-icon');

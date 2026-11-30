@@ -1,6 +1,14 @@
 import { $, on } from './dom.js';
 import { showSuccess } from './toast.js';
 
+/**
+ * @description Initializes the CV download button (`#download-cv-btn`).
+ * On click, shows the `#download-overlay` for 700 ms, then programmatically
+ * clicks the hidden `#cv-download-link` to trigger the browser's native file
+ * download, shows a success toast, and hides the overlay after 900 ms.
+ * Duplicate clicks are ignored while a download flow is in progress.
+ * @returns {void}
+ */
 export function initDownload() {
   const btn = $('#download-cv-btn');
   const link = $('#cv-download-link');

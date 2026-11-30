@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <!-- Google tag (gtag.js) -->
@@ -18,6 +18,7 @@
     <meta name="keywords" content="Pramesh Bhurtel, Portfolio, Web Developer, Computer Science, Nepal, Kathmandu, Student, Python, JavaScript, HTML, CSS, React">
     <meta name="author" content="Pramesh Bhurtel">
     <meta name="theme-color" content="#570000">
+    <meta name="color-scheme" content="dark">
     <meta name="robots" content="index, follow">
     
     <!-- Open Graph Meta Tags -->
@@ -44,8 +45,7 @@
     
     <!-- Icons -->
     <link rel="icon" type="image/webp" href="assets/images/thumbnail.webp">
-    <link rel="icon" type="image/png" href="assets/images/thumbnail.png">
-    <link rel="apple-touch-icon" href="assets/images/thumbnail.png">
+    <link rel="apple-touch-icon" href="assets/images/thumbnail.webp">
     <link rel="manifest" href="manifest.json">
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -56,31 +56,23 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
 
     <!-- Preload Critical Assets -->
-    <link rel="preload" as="image" href="assets/images/img-800.webp" imagesrcset="assets/images/img-400.webp 400w, assets/images/img-800.webp 800w" imagesizes="(max-width: 480px) 400px, 800px" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/images/img-800.webp" fetchpriority="high">
     
     <!-- Critical CSS (Above the fold) -->
-    <link rel="stylesheet" href="src/css/tokens.css">
-    <link rel="stylesheet" href="src/css/layout.css">
-    <link rel="stylesheet" href="src/css/animations.css">
-    <link rel="stylesheet" href="src/css/reset.css">
-    <link rel="stylesheet" href="src/css/navigation.css">
-    <link rel="stylesheet" href="src/css/hero.css">
+    <link rel="stylesheet" href="src/styles/tokens.css">
+    <link rel="stylesheet" href="src/styles/reset.css">
+    <link rel="stylesheet" href="src/styles/layout.css">
+    <link rel="stylesheet" href="src/styles/animations.css">
+    <link rel="stylesheet" href="src/styles/navigation.css">
+    <link rel="stylesheet" href="src/styles/hero.css">
 
     <!-- Non-Critical CSS (Deferred) -->
-    <link rel="stylesheet" href="src/css/sections.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="src/css/components.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="src/styles/sections.css" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="src/styles/components.css" media="print" onload="this.media='all'">
     <noscript>
-        <link rel="stylesheet" href="src/css/sections.css">
-        <link rel="stylesheet" href="src/css/components.css">
-        <style>
-          .reveal-init, .slide-in-left, .slide-in-right, .slide-in-up {
-            opacity: 1 !important;
-            transform: none !important;
-          }
-          .custom-cursor, .custom-cursor-follower {
-            display: none !important;
-          }
-        </style>
+        <link rel="stylesheet" href="src/styles/sections.css">
+        <link rel="stylesheet" href="src/styles/components.css">
+        <link rel="stylesheet" href="src/styles/nojs.css">
     </noscript>
 
     <!-- JSON-LD Structured Data -->
@@ -117,14 +109,7 @@
     </script>
 
     <!-- Client-side Fallback Routing for unhandled paths -->
-    <script>
-      (function() {
-        const path = window.location.pathname;
-        if (path !== '/' && path !== '/index.html' && !path.startsWith('/assets/') && !path.startsWith('/src/')) {
-          window.location.replace('/404.html');
-        }
-      })();
-    </script>
+    <script src="/route-guard.js"></script>
 
     <!-- Main JavaScript (Deferred by default with type="module") -->
     <script type="module" src="src/js/app.js"></script>
@@ -132,19 +117,19 @@
 <body>
     <canvas id="grain-canvas" class="grain-canvas" aria-hidden="true"></canvas>
     <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
-    <header id="navbar">
+    <header id="navbar" role="banner">
         <nav class="nav-container" aria-label="Main navigation">
             <a href="#" id="site-logo" class="logo" aria-label="Go to top">
                 Pramesh Bhurtel
             </a>
             
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
             </button>
             
-            <ul class="nav-menu" id="nav-menu">
+            <ul class="nav-menu" id="nav-menu" role="list">
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#about" class="nav-link">About</a></li>
                 <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -154,13 +139,13 @@
     </header>
 
     <main>
-        <section id="home" class="hero">
+        <section id="home" class="hero" aria-labelledby="hero-heading">
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-text">
                         <p class="greeting">Hello, I'm Pramesh Bhurtel</p>
-                        <h1 class="hero-title">
-                            <span id="typing-text">Computer Science</span>
+                        <h1 id="hero-heading" class="hero-title">
+                            <span id="typing-text" aria-live="polite" aria-atomic="true">Computer Science</span>
                             <span class="cursor" aria-hidden="true">|</span>
                         </h1>
                         <p class="hero-quote">Expanding skills and discovering new ways to innovate</p>
@@ -203,32 +188,32 @@
                             </div>
                             <div class="orbit-wrapper random-orbit">
                                 <button class="orbit-icon html" type="button" aria-label="HTML">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML" width="40" height="40">
                                 </button>
                             </div>
                             <div class="orbit-wrapper random-orbit">
                                 <button class="orbit-icon css" type="button" aria-label="CSS">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS" width="40" height="40">
                                 </button>
                             </div>
                             <div class="orbit-wrapper random-orbit">
                                 <button class="orbit-icon js" type="button" aria-label="JavaScript">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" width="40" height="40">
                                 </button>
                             </div>
                             <div class="orbit-wrapper random-orbit">
                                 <button class="orbit-icon python" type="button" aria-label="Python">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" width="40" height="40">
                                 </button>
                             </div>
                             <div class="orbit-wrapper random-orbit">
                                 <button class="orbit-icon capcut" type="button" aria-label="Capcut">
-                                    <img src="https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/capcut/icon.svg" alt="Capcut">
+                                    <img src="https://cdn.jsdelivr.net/gh/callback-io/allogo@main/public/logos/capcut/icon.svg" alt="Capcut" width="40" height="40">
                                 </button>
                             </div>
                             <div class="orbit-wrapper random-orbit">
                                 <button class="orbit-icon canva" type="button" aria-label="Canva">
-                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg" alt="Canva">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/canva/canva-original.svg" alt="Canva" width="40" height="40">
                                 </button>
                             </div>
                         </div>
@@ -237,21 +222,21 @@
             </div>
         </section>
 
-        <section id="about" class="section">
+        <section id="about" class="section" aria-labelledby="about-heading">
             <div class="container">
-                <h2 class="section-title">About Me</h2>
+                <h2 id="about-heading" class="section-title">About Me</h2>
                 <div class="about-content">
                     <div class="about-text slide-in-left">
                         <p>I'm Pramesh, a passionate student driven by curiosity across technology, sports, and marketing. From programming and cybersecurity to creative fan engagement, I love blending innovation with strategy. My goal is to keep learning, build meaningful projects, and create lasting impact through tech and community.</p>
                         <div class="skills">
                             <h3>Skills & Technologies</h3>
-                            <div class="skills-grid">
-                                <span class="skill-tag">HTML</span>
-                                <span class="skill-tag">CSS</span>
-                                <span class="skill-tag">JavaScript</span>
-                                <span class="skill-tag">Python</span>
-                                <span class="skill-tag">Capcut</span>
-                                <span class="skill-tag">Canva</span>
+                            <div class="skills-grid" role="list" aria-label="Skills">
+                                <span class="skill-tag" role="listitem">HTML</span>
+                                <span class="skill-tag" role="listitem">CSS</span>
+                                <span class="skill-tag" role="listitem">JavaScript</span>
+                                <span class="skill-tag" role="listitem">Python</span>
+                                <span class="skill-tag" role="listitem">Capcut</span>
+                                <span class="skill-tag" role="listitem">Canva</span>
                             </div>
                         </div>
                     </div>
@@ -269,9 +254,9 @@
             </div>
         </section>
 
-        <section id="projects" class="section">
+        <section id="projects" class="section" aria-labelledby="projects-heading">
             <div class="container">
-                <h2 class="section-title">My Projects & Experiences</h2>
+                <h2 id="projects-heading" class="section-title">My Projects & Experiences</h2>
                 <div class="projects-grid slide-in-up">
                     <article class="project-card">
                         <div class="project-image">
@@ -384,9 +369,9 @@
             </div>
         </section>
 
-        <section id="contact" class="section">
+        <section id="contact" class="section" aria-labelledby="contact-heading">
             <div class="container">
-                <h2 class="section-title">Get In Touch</h2>
+                <h2 id="contact-heading" class="section-title">Get In Touch</h2>
                 <div class="contact-content">
                     <div class="contact-info slide-in-left">
                         <p>Let's collaborate! I am always open to discussing exciting projects and new opportunities.</p>
@@ -434,26 +419,26 @@
                         </div>
                     </div>
                     <div class="contact-form slide-in-right">
-                        <form id="contact-form" novalidate>
+                        <form id="contact-form" novalidate aria-label="Contact form">
                             <div class="form-group">
                                 <label for="name">Name</label>
-                                <input type="text" id="name" name="name" placeholder="Your name" required>
-                                <span class="error-message">Please enter your name</span>
+                                <input type="text" id="name" name="name" placeholder="Your name" required aria-required="true" autocomplete="name" aria-describedby="name-error">
+                                <span class="error-message" id="name-error" role="alert" aria-live="polite">Please enter your name</span>
                             </div>
                             <div class="form-group">
                                 <label for="email">Email</label>
-                                <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
-                                <span class="error-message">Please enter a valid email</span>
+                                <input type="email" id="email" name="email" placeholder="your.email@example.com" required aria-required="true" autocomplete="email" aria-describedby="email-error">
+                                <span class="error-message" id="email-error" role="alert" aria-live="polite">Please enter a valid email</span>
                             </div>
                             <div class="form-group">
                                 <label for="subject">Subject</label>
-                                <input type="text" id="subject" name="subject" placeholder="What's this about?" required>
-                                <span class="error-message">Please enter a subject</span>
+                                <input type="text" id="subject" name="subject" placeholder="What's this about?" required aria-required="true" autocomplete="off" aria-describedby="subject-error">
+                                <span class="error-message" id="subject-error" role="alert" aria-live="polite">Please enter a subject</span>
                             </div>
                             <div class="form-group">
                                 <label for="message">Message</label>
-                                <textarea id="message" name="message" placeholder="Your message here..." rows="5" required></textarea>
-                                <span class="error-message">Please enter your message</span>
+                                <textarea id="message" name="message" placeholder="Your message here..." rows="5" required aria-required="true" autocomplete="off" aria-describedby="message-error"></textarea>
+                                <span class="error-message" id="message-error" role="alert" aria-live="polite">Please enter your message</span>
                             </div>
                             <button type="submit" class="glow-genz-button">Send Message</button>
                         </form>

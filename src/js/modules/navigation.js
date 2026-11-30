@@ -1,5 +1,12 @@
 import { $, $$, on } from './dom.js';
 
+/**
+ * @description Initializes the site navigation: hamburger toggle with
+ * `aria-expanded`, focus trap inside the mobile menu, `Escape` key to
+ * close, IntersectionObserver-based active-link highlighting, and a
+ * scroll-based `.scrolled` class on `#navbar`.
+ * @returns {void}
+ */
 export function initNavigation() {
   const hamburger = $('.hamburger');
   const navMenu = $('.nav-menu');

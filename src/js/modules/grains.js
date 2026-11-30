@@ -1,8 +1,20 @@
 import { $, debounce, prefersReducedMotion } from './dom.js';
 
+/** @type {boolean} Guard that prevents `initGrains` from running more than once. */
 let isGrainsInitialized = false;
+/** @type {number|null} `requestAnimationFrame` handle for the particle animation loop. */
 let animationFrameId = null;
 
+/**
+ * @description Initializes the full-viewport particle grain overlay on the
+ * `#grain-canvas` element. Particles drift using simple physics, attract
+ * toward the mouse cursor, and elastically return to their base positions.
+ * Under `prefers-reduced-motion`, the animation loop is skipped and a static
+ * snapshot is rendered instead. Pauses automatically while the tab is hidden.
+ * @returns {(() => void)|undefined} A cleanup function that removes event
+ *   listeners and cancels the animation frame, or `undefined` if the canvas
+ *   element was not found.
+ */
 export function initGrains() {
   if (isGrainsInitialized) return;
   isGrainsInitialized = true;

@@ -1,13 +1,24 @@
 import { $, prefersReducedMotion } from './dom.js';
 import { Config } from './config.js';
 
+/** @type {number} Index of the phrase currently being typed. */
 let currentPhraseIndex = 0;
+/** @type {number} Index of the character currently being typed within the current phrase. */
 let currentCharIndex = 0;
+/** @type {boolean} Whether the effect is currently deleting (rather than typing). */
 let isDeleting = false;
+/** @type {number|null} Pending setTimeout identifier for the next tick. */
 let typeInterval = null;
+/** @type {boolean} Whether the document is visible (effect pauses when hidden). */
 let isVisible = true;
-let isTypingActive = false;
 
+/**
+ * @description Initializes the hero-section typing effect, cycling through
+ * the phrases in `Config.phrases` with type/delete timing from `Config`.
+ * Under `prefers-reduced-motion`, the first phrase is rendered statically
+ * and the blinking cursor is hidden. Pauses while the tab is hidden.
+ * @returns {void}
+ */
 export function initTypingEffect() {
   const typingText = $('#typing-text');
   if (!typingText) return;

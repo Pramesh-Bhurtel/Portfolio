@@ -1,12 +1,25 @@
 {
   "name": "portfolio",
+
+  // Pins the Cloudflare Workers runtime version used at deploy time.
+  // Keeping this date fixed ensures reproducible deployments — runtime
+  // behaviour will not change unless you explicitly advance this date.
   "compatibility_date": "2026-04-23",
+
+  // Enables Cloudflare Workers Observability (structured request logs and
+  // metrics visible in the Cloudflare dashboard under Workers → Observability).
   "observability": {
     "enabled": true
   },
+
+  // Serves the contents of dist/ as static assets via Cloudflare Workers Assets.
   "assets": {
     "directory": "dist"
   },
+
+  // Unlocks Node.js-compatible APIs (e.g. Buffer, process, crypto) in the
+  // Workers runtime. Required here because Vite's build output may reference
+  // Node built-ins that must be polyfilled at the edge.
   "compatibility_flags": [
     "nodejs_compat"
   ]

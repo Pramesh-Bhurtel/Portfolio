@@ -1,5 +1,12 @@
 import { $, $$, on, smoothScrollTo, prefersReducedMotion } from './dom.js';
 
+/**
+ * @description Initializes the scroll-reveal effect for section titles,
+ * project cards, and about/contact blocks. Elements gain the `.revealed`
+ * class when they enter the viewport. Under `prefers-reduced-motion`, all
+ * elements are revealed immediately without animation.
+ * @returns {void}
+ */
 export function initScrollReveal() {
   const revealElements = $$('.section-title, .project-card, .about-text, .about-visual, .contact-info, .contact-form');
   const reducedMotion = prefersReducedMotion();
@@ -27,6 +34,12 @@ export function initScrollReveal() {
   });
 }
 
+/**
+ * @description Initializes the scroll-progress bar (`#scroll-progress`),
+ * updating its `width` as a percentage of total scrollable height on each
+ * scroll event (throttled via `requestAnimationFrame`).
+ * @returns {void}
+ */
 export function initScrollProgress() {
   const progressBar = $('#scroll-progress');
   if (!progressBar) return;
@@ -52,6 +65,14 @@ export function initScrollProgress() {
   }, { passive: true });
 }
 
+/**
+ * @description Initializes staggered slide-in entrance animations
+ * (`.slide-in-left`, `.slide-in-right`, `.slide-in-up`) triggered when
+ * elements enter the viewport. Consecutive entries share a batch and
+ * receive incremental `transitionDelay` values for a staggered effect.
+ * Under `prefers-reduced-motion`, all elements become visible immediately.
+ * @returns {void}
+ */
 export function initScrollAnimations() {
   const elements = $$('.slide-in-left, .slide-in-right, .slide-in-up');
   const reducedMotion = prefersReducedMotion();
@@ -93,6 +114,12 @@ export function initScrollAnimations() {
   elements.forEach(element => observer.observe(element));
 }
 
+/**
+ * @description Initializes the scroll-to-top button (`#scroll-top`), which
+ * appears after 300px of vertical scroll, and the site-logo click handler
+ * that smoothly returns the page to the top.
+ * @returns {void}
+ */
 export function initScrollTop() {
   const scrollBtn = $('#scroll-top');
   const logo = $('#site-logo');

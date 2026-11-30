@@ -1,10 +1,22 @@
 import { $, $$, prefersReducedMotion } from './dom.js';
 
+/**
+ * @description Initializes quality-of-life enhancements: magnetic button
+ * hover effects. No-ops under `prefers-reduced-motion`.
+ * @returns {void}
+ */
 export function initQoL() {
   if (prefersReducedMotion()) return;
   initMagneticButtons();
 }
 
+/**
+ * Applies a magnetic pull effect to interactive elements (`.glow-genz-button`,
+ * `.social-link`, `.orbit-icon`, `.nav-link`, `.skill-tag`, `.contact-item`)
+ * by setting `--mag-x` / `--mag-y` CSS custom properties on mousemove.
+ * The properties are reset to 0px on mouseleave.
+ * @returns {void}
+ */
 function initMagneticButtons() {
   const magneticElements = $$('.glow-genz-button, .social-link, .orbit-icon, .nav-link, .skill-tag, .contact-item');
 

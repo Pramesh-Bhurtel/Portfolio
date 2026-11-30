@@ -34,3 +34,6 @@ dist/
 .wrangler/
 .vite/
 node_modules/
+
+# Generated Lighthouse reports
+docs/lighthouse-*.json

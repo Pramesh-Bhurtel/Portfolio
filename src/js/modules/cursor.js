@@ -1,5 +1,12 @@
 import { prefersReducedMotion } from './dom.js';
 
+/**
+ * @description Initializes the custom cursor follower (a dot + trailing ring).
+ * No-ops silently on touch devices or when `prefers-reduced-motion` is active.
+ * Uses event delegation for hover states so it works with dynamically inserted
+ * elements (e.g. toasts). Pauses the animation frame while the tab is hidden.
+ * @returns {void}
+ */
 export function initCursor() {
   if (prefersReducedMotion() || isTouchDevice()) return;
 
@@ -78,6 +85,10 @@ export function initCursor() {
   rafId = requestAnimationFrame(updateCursor);
 }
 
+/**
+ * Detects whether the current device supports touch input.
+ * @returns {boolean} True if the device supports touch events
+ */
 function isTouchDevice() {
   return (('ontouchstart' in window) ||
      (navigator.maxTouchPoints > 0) ||

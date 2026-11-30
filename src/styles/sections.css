@@ -1,4 +1,13 @@
-/* Base styles - Mobile First */
+/* =============================================================================
+   SECTIONS — About, Skills, Projects, Contact, Footer
+   Requirement 4.3 — distinct sections; Requirement 5.4 — single-column ≤768 px
+   ============================================================================= */
+
+/* =========================================================================
+   ABOUT
+   ========================================================================= */
+
+/* Mobile first — single column */
 .about-content {
   display: grid;
   grid-template-columns: 1fr;
@@ -8,62 +17,61 @@
 }
 
 .about-text p {
-  margin-bottom: var(--space-lg);
-  line-height: 1.8;
+  font-size: var(--text-body);
+  line-height: var(--leading-relaxed);
   color: var(--muted);
+  margin-bottom: var(--space-lg);
 }
 
+/* Skills heading */
+.skills h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
+  color: var(--text);
+  margin-bottom: var(--space-md);
+}
 
-
+/* Skills tag grid */
 .skills-grid {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
 }
 
-
-
+/* About visual column */
 .about-visual {
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
+/* Code-animation block */
 .code-animation {
   position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-rim);
+  background: var(--card);
+  border-left: 4px solid var(--accent);
   border-radius: var(--radius-lg);
   padding: var(--space-xl);
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: var(--text-mono);
   color: var(--accent);
-  box-shadow: var(--shadow-lg), 0 0 40px rgba(0, 0, 0, 0.4);
+  line-height: var(--leading-relaxed);
+  box-shadow: var(--shadow-lg);
   animation: floatEffect 4s ease-in-out infinite;
   max-width: 100%;
   overflow-x: auto;
+  /* Subtle glass sheen */
+  border-top: var(--glass-rim);
+  border-right: var(--glass-rim);
+  border-bottom: var(--glass-rim);
 }
 
 .code-animation::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0%, transparent 50%);
   pointer-events: none;
-  border-radius: inherit;
-  z-index: 1;
-}
-
-.code-animation::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: var(--glass-noise);
-  opacity: 0.05;
-  pointer-events: none;
-  z-index: -1;
   border-radius: inherit;
 }
 
@@ -75,30 +83,35 @@
   margin-left: var(--space-lg);
 }
 
+/* =========================================================================
+   PROJECTS GRID
+   ========================================================================= */
+
+/* Responsive auto-fill grid — no fixed column counts */
 .projects-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-xl);
   margin-top: var(--space-2xl);
 }
 
+/* Project card */
 .project-card {
   position: relative;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: var(--glass-rim);
+  background: var(--card);
+  border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: all var(--transition-smooth);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth);
   box-shadow: var(--shadow-md);
 }
 
+/* Subtle sheen overlay */
 .project-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 40%);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 40%);
   pointer-events: none;
   z-index: 5;
 }
@@ -115,11 +128,12 @@
 }
 
 .project-card:hover {
-  transform: translateY(-0.5rem);
+  transform: translateY(-0.5rem) scale(1.01);
   box-shadow: var(--shadow-lg), var(--shadow-accent);
   border-color: var(--accent);
 }
 
+/* Project image */
 .project-image {
   position: relative;
   overflow: hidden;
@@ -139,11 +153,13 @@
     rgba(255, 255, 255, 0.3) 100%
   );
   transform: skewX(-25deg);
-  transition: all 0.75s;
+  transition: left 0.75s;
   z-index: 1;
 }
 
-
+.project-card:hover .project-image::before {
+  left: 125%;
+}
 
 .project-image img {
   width: 100%;
@@ -154,27 +170,30 @@
 }
 
 .project-card:hover .project-image img {
-  transform: scale(1.1);
+  transform: scale(1.08);
   filter: brightness(1.05);
 }
 
+/* Project text content */
 .project-content {
   padding: var(--space-lg);
 }
 
 .project-content h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semibold);
   color: var(--text);
   margin-bottom: var(--space-sm);
-  font-size: 1.3rem;
 }
 
 .project-content p {
+  font-size: var(--text-body);
   color: var(--muted);
+  line-height: var(--leading-relaxed);
   margin-bottom: var(--space-md);
-  line-height: 1.6;
-  font-size: 0.95rem;
 }
 
+/* Tech tags */
 .project-tech {
   display: flex;
   flex-wrap: wrap;
@@ -183,20 +202,25 @@
 }
 
 .project-tech span {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(5px);
+  background: transparent;
   color: var(--accent);
   padding: var(--space-xs) var(--space-sm);
   border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  border: 1px solid var(--glass-border);
+  font-size: var(--text-xs);
+  border: 1px solid var(--border-accent);
 }
 
+/* Project links row */
 .project-links {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  flex-direction: row;
   gap: var(--space-sm);
 }
+
+/* =========================================================================
+   CONTACT
+   ========================================================================= */
 
 .contact-content {
   position: relative;
@@ -210,7 +234,7 @@
   padding: var(--space-xl);
   border-radius: var(--radius-lg);
   border: var(--glass-rim);
-  transition: box-shadow 0.3s ease;
+  transition: box-shadow var(--transition-fast);
 }
 
 .contact-content:focus-within {
@@ -230,9 +254,10 @@
 }
 
 .contact-info > p {
+  font-size: var(--text-body);
   color: var(--muted);
+  line-height: var(--leading-relaxed);
   margin-bottom: var(--space-xl);
-  line-height: 1.8;
 }
 
 .contact-details {
@@ -258,52 +283,26 @@
   flex-shrink: 0;
 }
 
+/* Social links in contact section */
 .social-links {
   display: flex;
   gap: var(--space-md);
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .contact-form {
   width: 100%;
 }
 
-
-
-
-
-/* Tablet Transition */
-@media (min-width: 40rem) { 
-  .skills-grid {
-    justify-content: flex-start;
-  }
-  .project-links {
-    flex-direction: row;
-  }
-  .social-links {
-    justify-content: flex-start;
-  }
-  .projects-grid {
-    grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
-  }
-}
-
-/* Desktop Transition */
-@media (min-width: 64rem) { 
-  .about-content,
-  .contact-content {
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-3xl);
-  }
-  .projects-grid {
-    grid-template-columns: repeat(auto-fit, minmax(21.875rem, 1fr));
-  }
-}
+/* =========================================================================
+   FOOTER
+   ========================================================================= */
 
 .site-footer {
-  padding: 3rem 0;
+  padding-block: var(--space-2xl);
   text-align: center;
   color: var(--muted);
+  font-size: var(--text-sm);
   border-top: 1px solid transparent;
   background: linear-gradient(to top, rgba(225, 29, 72, 0.05), transparent);
   margin-top: var(--space-3xl);
@@ -328,3 +327,20 @@
   gap: var(--space-lg);
 }
 
+.footer-copy {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* =========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================= */
+
+/* Two-column about and contact on desktop */
+@media (min-width: 64rem) {
+  .about-content,
+  .contact-content {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+  }
+}
