@@ -1,10 +1,10 @@
-# Cloudflare Pages Redirects
-# This file handles custom redirects and rewrites
-
+﻿# Cloudflare Workers Assets — Redirects
 # Vanity shortlinks
 /github https://github.com/Pramesh-Bhurtel 301
 /linkedin https://www.linkedin.com/in/prameshbhurtel/ 301
 /cv /assets/Pramesh-Bhurtel-Resume.pdf 301
 
-# Fallback 404 Page
-/* /404.html 404
+# 404 handling: Cloudflare Workers Assets automatically serves 404.html
+# for all unmatched routes when the file is present in dist/.
+# No explicit rule needed here (the old "/* /404.html 404" was Pages syntax
+# and caused a deployment error on Workers Assets).
