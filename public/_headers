@@ -1,47 +1,24 @@
 # =============================================================================
-# Cloudflare _headers — Security & Cache Policy
-# Requirement 8.2 — https://prameshbhurtel.com.np/
+# Cloudflare _headers - Security & Cache Policy
 # =============================================================================
 
-# -----------------------------------------------------------------------------
-# Security headers — applied to every route
-# -----------------------------------------------------------------------------
+# Security headers - applied to every route
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-XSS-Protection: 0
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-OTMaOU2vOZiQ3c4l8ig8GDDtKFcQMlCIXxCRnPZitRY=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.jsdelivr.net https://prameshbhurtel.com.np; connect-src 'self' https://api.emailjs.com https://www.google-analytics.com https://cloudflareinsights.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
 
-  # Content Security Policy
-  #
-  # 'unsafe-inline' has been ELIMINATED. Replaced with:
-  #   - 'sha256-...' hash for the Google Analytics window.dataLayer inline script
-  #   - 'unsafe-hashes' + 'sha256-...' for the CSS onload="this.media=\'all\'" event handler
-  #   - The routing IIFE has been moved to an external file (src/js/route-guard.js)
-  #   - Orbit animation keyframes moved from JS runtime injection to animations.css
-  #   - JSON-LD <script type="application/ld+json"> is non-executable data;
-  #     CSP script-src does not apply to application/ld+json scripts per CSP spec.
-  #
-  # 'unsafe-hashes' applies ONLY to inline event handlers matching the specified hash.
-  # It does NOT permit arbitrary inline scripts. See CSP3 spec §4.2.5.
-  #
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-OTMaOU2vOZiQ3c4l8ig8GDDtKFcQMlCIXxCRnPZitRY=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.jsdelivr.net https://prameshbhurtel.com.np; connect-src 'self' https://api.emailjs.com https://www.google-analytics.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self': default-src 'self'; script-src 'self' 'sha256-OTMaOU2vOZiQ3c4l8ig8GDDtKFcQMlCIXxCRnPZitRY=' 'unsafe-hashes' 'sha256-MhtPZXr7+LpJUY5qtMutB+qWfQtMaPccfe7QXtCcEYc=' https://www.googletagmanager.com https://www.google-analytics.com https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.jsdelivr.net https://prameshbhurtel.com.np; connect-src 'self' https://api.emailjs.com https://www.google-analytics.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'
-
-# -----------------------------------------------------------------------------
-# Cache policy — HTML entry points: always revalidate (never serve stale HTML)
-# -----------------------------------------------------------------------------
+# Cache - HTML entry points: always revalidate
 /index.html
   Cache-Control: no-cache, no-store, must-revalidate
 
 /404.html
   Cache-Control: no-cache, no-store, must-revalidate
 
-# -----------------------------------------------------------------------------
-# Cache policy — hashed static assets: 1-year immutable
-# Vite outputs content-addressed filenames (e.g. assets/main-Cd3k8f2.js),
-# so a hash change means a new URL — safe to cache forever.
-# -----------------------------------------------------------------------------
+# Cache - hashed static assets: 1 year immutable
 /assets/*.js
   Cache-Control: public, max-age=31536000, immutable
 
@@ -60,16 +37,7 @@
 /assets/*.pdf
   Cache-Control: public, max-age=86400
 
-# Root-level JS/CSS (Vite may emit these in some configurations)
-/*.js
-  Cache-Control: public, max-age=31536000, immutable
-
-/*.css
-  Cache-Control: public, max-age=31536000, immutable
-
-# -----------------------------------------------------------------------------
-# Cache policy — manifest and discovery files: always revalidate
-# -----------------------------------------------------------------------------
+# Cache - manifest and discovery files
 /manifest.json
   Cache-Control: no-cache
 
