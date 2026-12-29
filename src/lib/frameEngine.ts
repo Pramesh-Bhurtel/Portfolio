@@ -111,7 +111,7 @@ export class FrameEngine {
 
   private path = (i: number) => `/frames/${this.set}/${String(i).padStart(4, "0")}.webp`;
 
-  /** Everything the opening did not wait for: every 4th frame first, then whatever is closest. */
+  /** Everything the opening did not wait for: the frames on screen right now, then every 4th, then whatever is closest. */
   private async rest() {
     const left = new Set<number>();
     for (let i = 0; i < FRAME_COUNT; i++) {
@@ -121,7 +121,8 @@ export class FrameEngine {
     const pick = () => {
       let best = -1, cost = Infinity;
       for (const i of left) {
-        const c = Math.abs(i - this.position) + (i % SKETCH_EVERY ? FRAME_COUNT : 0);
+        const away = Math.abs(i - this.position);
+        const c = away <= 2 ? away - FRAME_COUNT : away + (i % SKETCH_EVERY ? FRAME_COUNT : 0);
         if (c < cost) [best, cost] = [i, c];
       }
       left.delete(best);
