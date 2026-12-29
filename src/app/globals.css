@@ -27,10 +27,10 @@ svg .hot { stroke: var(--hot); } svg .fill { fill: var(--hot); } svg .dim { stro
 .page { position: relative; z-index: 3; }
 
 /* how long each section scrolls */
-#hero { height: 170vh; } #about { height: 320vh; } #skills { height: 240vh; } #projects { height: 495vh; }
+#hero { height: 170vh; } #about { height: 320vh; } #skills { height: 240vh; } #projects { height: 545vh; }
 #certificates { height: 290vh; } #experience { height: 415vh; } #contact { height: 130vh; }
 @media (max-aspect-ratio: 105/100) { /* a swipe is short: less scrolling between sections */
-  #hero { height: 140vh; } #about { height: 220vh; } #skills { height: 200vh; } #projects { height: 370vh; }
+  #hero { height: 140vh; } #about { height: 220vh; } #skills { height: 200vh; } #projects { height: 405vh; }
   #certificates { height: 235vh; } #experience { height: 355vh; } #contact { height: 120vh; }
 }
 .section { position: relative; --out: 1; outline: none; }

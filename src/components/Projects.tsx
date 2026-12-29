@@ -57,6 +57,12 @@ function Art({ kind }: { kind: Visual }) {
           <motion.circle cy={56 + i * 30} r="4" className={i === 1 ? "hot fill" : ""} animate={{ cx: [30, 146], opacity: [0, 1, 0] }} transition={inf(3, i * 0.7)} />
         </g>)}
       </>}
+      {kind === "voice" && <>
+        <circle cx="160" cy="90" r="66" className="dim" />
+        {[50, 36, 22].map((r, i) => <motion.circle key={r} cx="160" cy="90" r={r} className={i === 1 ? "" : "hot"} animate={{ scale: [1, 1.09, 0.97, 1], opacity: [0.55, 1, 0.7, 0.55] }} transition={inf(2.6, i * 0.2)} />)}
+        <circle cx="160" cy="90" r="7" className="hot fill" />
+        {[-1, 1].flatMap((side) => [0, 1, 2, 3].map((i) => <motion.path key={`${side}${i}`} d={`M${160 + side * (84 + i * 13)} ${72 + i * 3}v${36 - i * 6}`} style={{ transformOrigin: "50% 50%", transformBox: "fill-box" }} animate={{ scaleY: [0.3, 1, 0.45, 0.85, 0.3] }} transition={inf(2, i * 0.2)} />))}
+      </>}
       {kind === "slash" && <>
         <path d="M160 34c6 26 36 36 36 70a36 36 0 0 1-72 0c0-18 11-26 16-40 6 8 8 12 10 18 8-14 12-30 10-48z" />
         <path d="M160 100c3 11 14 15 14 27a14 14 0 0 1-28 0c0-11 11-15 14-27z" className="hot" />

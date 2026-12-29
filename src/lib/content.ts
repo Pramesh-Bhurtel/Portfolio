@@ -46,7 +46,7 @@ export const skillRows = [
   "Marketing  Design  Community  Branding  ",
 ];
 
-export type Visual = "cricket" | "site" | "campaign" | "football" | "shield" | "viva" | "slash" | "keys" | "frames";
+export type Visual = "cricket" | "site" | "campaign" | "football" | "shield" | "viva" | "voice" | "slash" | "keys" | "frames";
 export type Project = {
   title: string;
   kicker: string;
@@ -116,6 +116,16 @@ export const projects: Project[] = [
     links: [{ label: "View code", href: "https://github.com/Pramesh-Bhurtel/Vivaguru" }],
   },
   {
+    title: "Friday",
+    kicker: "Agentic AI assistant, inspired by Iron Man",
+    text: "A voice assistant that runs entirely on a Windows PC. It opens apps, finds files and answers questions, and asks before anything risky.",
+    part: "Solo project.",
+    tech: "Python, Ollama, Whisper, Piper",
+    status: "First version",
+    visual: "voice",
+    links: [{ label: "View code", href: "https://github.com/Pramesh-Bhurtel/friday" }],
+  },
+  {
     title: "Fire Ninja",
     kicker: "Browser game",
     text: "Slice fireballs, dodge bombs and build combos, with an optional hand-tracking mode. Rebuilt from my first JavaScript version.",
@@ -123,7 +133,7 @@ export const projects: Project[] = [
     tech: "TypeScript, React, Phaser",
     status: "Beta 0.1",
     visual: "slash",
-    links: [{ label: "View code", href: "https://github.com/Pramesh-Bhurtel/FireNinja" }],
+    links: [{ label: "Play", href: "https://fireninja.prameshbhurtel.com.np/" }, { label: "View code", href: "https://github.com/Pramesh-Bhurtel/FireNinja" }],
   },
   {
     title: "ViperHarmonics",

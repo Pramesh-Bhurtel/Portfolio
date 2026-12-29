@@ -26,6 +26,7 @@ const graph = {
       knowsAbout: ["Computer Science", "Web development", "Python programming", "Cybersecurity", "Network security", "Data analytics", "Sports community management", "Digital marketing"],
       award: "1st Runner-up, Prompt War, ICT Meetup v8.0 (2026)",
     },
+    app("Friday", "UtilitiesApplication", { operatingSystem: "Windows 11", author: me }),
     app("Fire Ninja", "GameApplication", { operatingSystem: "Web browser", author: me }),
     app("ViperHarmonics", "MultimediaApplication", { operatingSystem: "Web browser", author: me }),
     app("Vivaguru", "EducationalApplication", { contributor: me }),
