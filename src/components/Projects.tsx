@@ -5,7 +5,7 @@ import gsap from "gsap";
 import type { ScrollTrigger } from "gsap/ScrollTrigger";
 import { projects, type Project, type Visual } from "@/lib/content";
 import { current } from "@/lib/character";
-import { fadeOut, Heading, headingIn, useLive } from "./shared";
+import { fadeOut, Heading, headingIn, upright, useFit, useLive } from "./shared";
 
 const inf = (duration: number, delay = 0) => ({ duration, delay, repeat: Infinity, ease: "easeInOut" as const });
 
@@ -116,6 +116,7 @@ function Card({ p }: { p: Project }) {
 
 export default function Projects() {
   const root = useRef<HTMLElement>(null);
+  useFit(root, ".project");
   useEffect(() => {
     const el = root.current!;
     const track = el.querySelector<HTMLElement>(".reel")!;
@@ -145,7 +146,7 @@ export default function Projects() {
       headingIn(intro, el);
       reel = gsap.fromTo(track, { x: () => innerWidth * 0.55 }, {
         x: () => -(track.scrollWidth - innerWidth), ease: "none", onUpdate: turn,
-        scrollTrigger: { trigger: el, start: "top 60%", end: "bottom bottom", scrub: true, invalidateOnRefresh: true, onRefresh: () => { measure(); turn(); } },
+        scrollTrigger: { trigger: el, start: () => (upright() ? "top 20%" : "top 60%"), end: "bottom bottom", scrub: true, invalidateOnRefresh: true, onRefresh: () => { measure(); turn(); } },
       }).scrollTrigger;
       fadeOut(el);
     }, el);
@@ -166,7 +167,7 @@ export default function Projects() {
     };
   }, []);
   return (
-    <section ref={root} id="projects" className="section" tabIndex={-1} data-inset="45" style={{ height: "495vh" }}>
+    <section ref={root} id="projects" className="section" tabIndex={-1} data-inset="45" data-inset-tall="2">
       <div className="pin projects">
         <Heading a="Code and" b="community." />
         <div className="reel">{projects.map((p) => <Card key={p.title} p={p} />)}</div>

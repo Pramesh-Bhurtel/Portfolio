@@ -2,7 +2,7 @@ import { FrameEngine, type Stage } from "./frameEngine";
 
 // Decoding, uploading and drawing the character happen here, away from the page's own work.
 export type ToWorker =
-  | { type: "start"; canvas: OffscreenCanvas; stage: Stage }
+  | { type: "start"; canvas: OffscreenCanvas; stage: Stage; at: number }
   | { type: "move"; progress: number; cursor: number }
   | { type: "resize"; stage: Stage }
   | { type: "watch" };
@@ -47,7 +47,7 @@ function wake() {
 scope.onmessage = ({ data }) => {
   if (data.type === "start") {
     const e = new FrameEngine(data.canvas, data.stage);
-    e.load((value) => scope.postMessage({ type: "progress", value })).then(
+    e.load((value) => scope.postMessage({ type: "progress", value }), data.at).then(
       () => { engine = e; scope.postMessage({ type: "state", value: e.debug }); scope.postMessage({ type: "loaded" }); },
       () => scope.postMessage({ type: "failed" }),
     );

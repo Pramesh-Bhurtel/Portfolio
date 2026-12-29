@@ -25,10 +25,10 @@ export class Character {
     }
   }
 
-  load(onProgress: (p: number) => void): Promise<void> {
+  load(onProgress: (p: number) => void, at = 0): Promise<void> {
     if (!this.worker) {
       this.engine = new FrameEngine(this.canvas, this.stage);
-      return this.engine.load(onProgress);
+      return this.engine.load(onProgress, at);
     }
     return new Promise((resolve, reject) => {
       const w = this.worker!;
@@ -40,7 +40,7 @@ export class Character {
       };
       w.onerror = () => reject(new Error("worker"));
       const canvas = this.canvas.transferControlToOffscreen();
-      w.postMessage({ type: "start", canvas, stage: this.stage } satisfies ToWorker, [canvas]);
+      w.postMessage({ type: "start", canvas, stage: this.stage, at } satisfies ToWorker, [canvas]);
     });
   }
 
@@ -56,7 +56,10 @@ export class Character {
   }
 
   resize(width: number) {
-    this.stage = stageFor(width, innerHeight, devicePixelRatio || 1, this.stage.set);
+    const next = stageFor(width, innerHeight, devicePixelRatio || 1, this.stage.set);
+    // A phone's address bar changes the height all the time; the upright stage does not care.
+    if (JSON.stringify(next) === JSON.stringify(this.stage)) return;
+    this.stage = next;
     this.canvas.style.height = `${this.stage.cssHeight}px`;
     this.engine?.resize(this.stage);
     this.worker?.postMessage({ type: "resize", stage: this.stage } satisfies ToWorker);

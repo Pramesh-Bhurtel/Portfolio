@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Fraunces, Inter_Tight } from "next/font/google";
 import { person, siteUrl } from "@/lib/content";
+import { headStart } from "@/lib/headStart";
 import { structuredData } from "@/lib/structuredData";
 import "./globals.css";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <noscript>
           <style>{".loader{display:none!important}"}</style>
         </noscript>
+        <script dangerouslySetInnerHTML={{ __html: headStart }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
         {children}
       </body>

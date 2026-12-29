@@ -123,7 +123,7 @@ export const projects: Project[] = [
     tech: "TypeScript, React, Phaser",
     status: "Beta 0.1",
     visual: "slash",
-    links: [{ label: "Play", href: "https://pramesh-bhurtel.github.io/fire-ninja/" }, { label: "View code", href: "https://github.com/Pramesh-Bhurtel/fire-ninja" }],
+    links: [{ label: "Play", href: "https://fireninja.prameshbhurtel.com.np/" }, { label: "View code", href: "https://github.com/Pramesh-Bhurtel/fire-ninja" }],
   },
   {
     title: "ViperHarmonics",
@@ -133,7 +133,7 @@ export const projects: Project[] = [
     tech: "JavaScript, Web Audio, Web MIDI",
     status: "Live",
     visual: "keys",
-    links: [{ label: "Play", href: "https://pramesh-bhurtel.github.io/ViperHarmonics/" }, { label: "View code", href: "https://github.com/Pramesh-Bhurtel/ViperHarmonics" }],
+    links: [{ label: "Play", href: "https://viperharmonics.prameshbhurtel.com.np/" }, { label: "View code", href: "https://github.com/Pramesh-Bhurtel/ViperHarmonics" }],
   },
   {
     title: "Personal portfolio",

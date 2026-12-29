@@ -3,11 +3,7 @@ import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
 import { certificates } from "@/lib/content";
-import { fadeOut, Heading, headingIn, useLive } from "./shared";
-
-/** Phones and upright tablets show three cards at a time, then slide to the rest. */
-const upright = () => innerWidth / innerHeight <= 1.05;
-const HEIGHT = 290;
+import { fadeOut, Heading, headingIn, upright, useFit, useLive } from "./shared";
 
 
 function Art({ kind }: { kind: string }) {
@@ -58,6 +54,7 @@ function Art({ kind }: { kind: string }) {
 export default function Certificates() {
   const root = useRef<HTMLElement>(null);
   const live = useLive(root);
+  useFit(root, ".face:not(.back)");
   useEffect(() => {
     const el = root.current!;
     const grid = el.querySelector<HTMLElement>(".cert-grid")!;
@@ -65,7 +62,7 @@ export default function Certificates() {
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 60%", end: "top 5%", scrub: true } });
       headingIn(intro, el);
-      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 45%", end: "+=150%", scrub: true, invalidateOnRefresh: true,
+      const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 45%", end: () => (upright() ? "+=110%" : "+=150%"), scrub: true, invalidateOnRefresh: true,
         // Only while they cross the character is there anything behind the glass to blur.
         onUpdate: (s) => el.classList.toggle("crossing", s.progress < 0.97) } });
       cards.forEach((c, i) => {
@@ -77,15 +74,15 @@ export default function Certificates() {
         tl.to(c, { x: 0, y: 0, rotate: 0, duration: 0.55, ease: "power2.inOut" }, 0.95 + i * 0.1);
         tl.fromTo(c.querySelector(".flip"), { rotateY: 180 }, { rotateY: 0, duration: 0.55, ease: "power2.inOut" }, 0.95 + i * 0.1);
       });
-      // The timeline above ends 105% into the section; the slide follows after time to read.
+      // Upright screens show three cards at a time, then slide to the rest after time to read.
       gsap.fromTo(grid, { x: 0 }, { x: () => (upright() ? -innerWidth : 0), ease: "sine.inOut", immediateRender: false,
-        scrollTrigger: { trigger: el, start: "top -122%", end: "top -160%", scrub: true, invalidateOnRefresh: true } });
+        scrollTrigger: { trigger: el, start: () => (upright() ? "top -82%" : "top -122%"), end: () => (upright() ? "top -112%" : "top -160%"), scrub: true, invalidateOnRefresh: true } });
       fadeOut(el);
     }, el);
     return () => ctx.revert();
   }, []);
   return (
-    <section ref={root} id="certificates" className="section" tabIndex={-1} data-inset="108" style={{ height: `${HEIGHT}vh` }}>
+    <section ref={root} id="certificates" className="section" tabIndex={-1} data-inset="108" data-inset-tall="70">
       <div className="pin certs">
         <Heading a="Always" b="learning." />
         <div className="cert-grid">

@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { Character, current } from "@/lib/character";
 import { PageMap } from "@/lib/pageMap";
+import { upright } from "./shared";
 import Loader from "./Loader";
 import Glow from "./Glow";
 import Header from "./Header";
@@ -26,7 +27,7 @@ const PLACE = "scroll-place"; // where the visitor was, so a refresh returns the
 type Scroller = { lenis: Lenis; calm: boolean; speed: number; to: (y: number) => void };
 
 /** Where a link to a section stops: some look best a little way in. */
-const landing = (el: HTMLElement) => el.offsetTop + (Number(el.dataset.inset ?? 0) * innerHeight) / 100;
+const landing = (el: HTMLElement) => el.offsetTop + (Number((upright() && el.dataset.insetTall) || el.dataset.inset || 0) * innerHeight) / 100;
 
 export default function Portfolio() {
   const stage = useRef<HTMLDivElement>(null);
@@ -136,33 +137,40 @@ export default function Portfolio() {
     // The first paint of each glass or 3D layer makes the GPU compile shaders, which
     // costs 100-250 ms. Paint every section once under the loader so scrolling never does.
     const start = () => Math.min(map.max, place !== null ? place * innerHeight : asked ? landing(asked) : 0);
+    let loaded = false, got = 0, warmed = 0;
+    const show = () => !gone && setProgress((p) => Math.max(p, Math.floor((got * 0.9 + warmed * 0.1) * 100) / 100));
     const warmUp = async () => {
+      // A slow font must not keep the page closed; it swaps in when it arrives.
+      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]);
+      if (gone) return;
+      measure();
       ScrollTrigger.refresh();
       // How far into each section, in screens, a new kind of glass or 3D layer first shows.
       const seen = { hero: [0.6, 1.5], about: [0.4, 0.7, 1, 1.6, 2, 2.3, 2.7], skills: [0, 0.4, 0.7, 1.4, 1.8, 2.05], projects: [0.1, 0.9, 2.4, 3.6], certificates: [-0.45, -0.2, 0.05, 0.3, 0.5, 0.7, 1.1, 1.5], experience: [-0.25, 0.1, 1.2, 2.6], contact: [-0.05, 0.3] };
       const stops = Object.entries(seen).flatMap(([id, at]) => at.map((s) => document.getElementById(id)!.offsetTop + s * innerHeight));
-      const until = performance.now() + 4500;
-      for (let i = 0; i < stops.length && !gone && performance.now() < until; i++) {
+      // Runs while the frames download. Wide screens finish it, because their blur is what costs;
+      // phones have no blur and open as soon as the frames are there.
+      const least = performance.now() + (upright() ? 0 : 4500);
+      for (let i = 0; i < stops.length && !gone; i++) {
+        if (loaded && performance.now() > least) break;
         l.scrollTo(Math.min(map.max, stops[i]), { immediate: true, force: true });
         ScrollTrigger.update();
         await painted();
-        if (!gone) setProgress(0.95 + (0.05 * (i + 1)) / stops.length);
+        warmed = (i + 1) / stops.length;
+        show();
       }
-      if (gone) return;
-      l.scrollTo(start(), { immediate: true, force: true });
-      ScrollTrigger.update();
-      engine.tick(map.progress(l.scroll), 0); // in its pose before the loader lifts
-      await painted();
     };
-    engine
-      .load((p) => !gone && setProgress(Math.floor(p * 95) / 100))
-      .then(() => document.fonts.ready)
-      .then(() => {
+    measure();
+    const frames = engine.load((p) => { got = p; show(); }, map.progress(start())).then(() => { loaded = true; });
+    Promise.all([frames, warmUp().catch(() => {})]) // preparing is optional and never blocks opening
+      .then(async () => {
         if (gone) return;
         measure();
-        return warmUp().catch(() => l.scrollTo(start(), { immediate: true, force: true })); // optional step, never blocks opening
-      })
-      .then(() => {
+        l.scrollTo(start(), { immediate: true, force: true });
+        ScrollTrigger.update();
+        engine.tick(map.progress(l.scroll), 0); // in its pose before the loader lifts
+        setProgress(1);
+        await painted();
         if (gone) return;
         live = true;
         l.start();

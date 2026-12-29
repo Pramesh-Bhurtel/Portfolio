@@ -32,7 +32,7 @@ export default function About() {
   }, []);
 
   return (
-    <section ref={root} id="about" className="section" tabIndex={-1} data-inset="70" style={{ height: "320vh" }}>
+    <section ref={root} id="about" className="section" tabIndex={-1} data-inset="70" data-inset-tall="34">
       <div className="pin about">
         <div className="about-say">
           <Heading a="Driven by" b="curiosity." />

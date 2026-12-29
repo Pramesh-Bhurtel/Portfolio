@@ -5,8 +5,10 @@ export const FRAME_COUNT = 240;
 const AHEAD = 28; // decoded frames kept in the travelling direction
 const BEHIND = 12;
 const READY_ON_GPU = 3; // coming frames uploaded before they are needed
-const FRAME_VERSION = 1; // frames are cached for a year: raise this when they change
+export const FRAME_VERSION = 1; // frames are cached for a year: raise this when they change
 const MAX_DECODES = 5;
+export const OPENING = 12; // frames after the opening pose that the loader waits for
+const SPREAD = 20; // it also waits for every 20th frame
 const SKETCH_EVERY = 4; // every 4th frame also stays in memory at half size, see show()
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
@@ -75,48 +77,76 @@ export class FrameEngine {
     this.dirty = true;
   };
 
-  async load(onProgress: (p: number) => void) {
-    let next = 0;
+  /** Resolves as soon as the page can open: the frames around the opening pose, plus a thin
+   *  spread over the whole sequence so there is something to show wherever the visitor goes.
+   *  The other frames follow in the background. at: 0..1, where the page will open. */
+  async load(onProgress: (p: number) => void, at = 0) {
+    const start = Math.round(clamp(at, 0, 1) * (FRAME_COUNT - 1));
+    const first: number[] = [];
+    for (let i = Math.max(0, start - 2); i <= Math.min(FRAME_COUNT - 1, start + OPENING); i++) first.push(i);
+    const queue = [...first];
+    for (let i = 0; i < FRAME_COUNT; i += SPREAD) if (!first.includes(i)) queue.push(i);
+    const total = queue.length + 1;
     let done = 0;
-    const worker = async () => {
-      while (next < FRAME_COUNT) {
-        const i = next++;
-        this.blobs[i] = await this.fetchBlob(`/frames/${this.set}/${String(i).padStart(4, "0")}.webp`);
-        onProgress(++done / FRAME_COUNT);
-      }
-    };
+    const step = () => onProgress(++done / total);
     // Without the motion data the plain crossfade still works, so it may fail quietly.
     const motion = this.fetchBlob("/frames/motion.png")
       .then((b) => createImageBitmap(b, { premultiplyAlpha: "none", colorSpaceConversion: "none" }))
-      .catch(() => null);
-    await Promise.all(Array.from({ length: 8 }, worker));
+      .catch(() => null)
+      .finally(step);
+    await Promise.all(Array.from({ length: 8 }, async () => {
+      for (let i = queue.shift(); i !== undefined; i = queue.shift()) {
+        this.blobs[i] = await this.fetchBlob(this.path(i));
+        step();
+      }
+    }));
     this.motion = await motion;
     if (this.dead) return;
     this.renderer = createRenderer(this.canvas, this.set, this.motion);
-    let first = 0;
-    await Promise.all(Array.from({ length: MAX_DECODES }, async () => {
-      while (first <= AHEAD) await this.decode(first++);
-    }));
+    this.position = start;
+    await Promise.all([start, start + 1, start + 2].map((i) => this.decode(i)));
     this.draw();
-    void this.sketch();
+    void this.rest();
   }
 
-  /** Half-size copies of every 4th frame. A click can cross the whole page faster than frames
-   *  decode; with these there is always one close by, so the character never falls behind. */
-  private async sketch() {
-    let next = 0;
-    const work = async () => {
-      while (next < FRAME_COUNT && !this.dead) {
-        const i = next;
-        next += SKETCH_EVERY;
-        try {
-          const bmp = await this.crop(i, 0.5);
-          if (this.dead) bmp.close();
-          else this.sketches.set(i, bmp);
-        } catch { /* one missing sketch only makes the step to the next one larger */ }
+  private path = (i: number) => `/frames/${this.set}/${String(i).padStart(4, "0")}.webp`;
+
+  /** Everything the opening did not wait for: every 4th frame first, then whatever is closest. */
+  private async rest() {
+    const left = new Set<number>();
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      if (!this.blobs[i]) left.add(i);
+      else if (i % SKETCH_EVERY === 0) await this.sketch(i);
+    }
+    const pick = () => {
+      let best = -1, cost = Infinity;
+      for (const i of left) {
+        const c = Math.abs(i - this.position) + (i % SKETCH_EVERY ? FRAME_COUNT : 0);
+        if (c < cost) [best, cost] = [i, c];
       }
+      left.delete(best);
+      return best;
     };
-    await Promise.all([work(), work(), work()]);
+    await Promise.all(Array.from({ length: 6 }, async () => {
+      while (left.size && !this.dead) {
+        const i = pick();
+        try {
+          this.blobs[i] = await this.fetchBlob(this.path(i));
+          if (i % SKETCH_EVERY === 0) await this.sketch(i);
+          if (!this.dead) this.fill();
+        } catch { /* a frame that never arrives is stepped over by its neighbours */ }
+      }
+    }));
+  }
+
+  /** Half-size copy of a frame. A click can cross the whole page faster than frames decode;
+   *  with these there is always one close by, so the character never falls behind. */
+  private async sketch(i: number) {
+    try {
+      const bmp = await this.crop(i, 0.5);
+      if (this.dead) bmp.close();
+      else this.sketches.set(i, bmp);
+    } catch { /* one missing sketch only makes the step to the next one larger */ }
   }
 
   private crop(i: number, scale = 1) {

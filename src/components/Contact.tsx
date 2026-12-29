@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { person, social } from "@/lib/content";
-import { useLive } from "./shared";
+import { useFit, useLive } from "./shared";
 
 export default function Contact() {
   const root = useRef<HTMLElement>(null);
   useLive(root);
+  useFit(root, ".contact");
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -45,7 +46,7 @@ export default function Contact() {
   ));
 
   return (
-    <section ref={root} id="contact" className="section" tabIndex={-1} data-inset="30" style={{ height: "130vh" }}>
+    <section ref={root} id="contact" className="section" tabIndex={-1} data-inset="30">
       <div className="pin contact">
         <h2 className="closing" aria-label="Let's build something lasting.">
           <span aria-hidden>{letters("Let’s build")}</span>

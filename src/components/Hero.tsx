@@ -35,7 +35,7 @@ export default function Hero({ open, go }: { open: boolean; go: (id: string) => 
   const state = open ? "show" : "hidden";
 
   return (
-    <section ref={root} id="hero" className="section" tabIndex={-1} style={{ height: "170vh" }}>
+    <section ref={root} id="hero" className="section" tabIndex={-1}>
       <Behind>
         <div ref={word} className="giant">
           {person.first.split("").map((c, i) => <b key={i}><span>{c}</span></b>)}

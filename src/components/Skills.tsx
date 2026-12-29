@@ -88,7 +88,7 @@ export default function Skills() {
   const pick = (i: number) => setTab((i + skillTabs.length) % skillTabs.length);
 
   return (
-    <section ref={root} id="skills" className="section" tabIndex={-1} data-inset="4" style={{ height: "240vh" }}>
+    <section ref={root} id="skills" className="section" tabIndex={-1} data-inset="4">
       <Behind>
         <Rows section={root} />
       </Behind>

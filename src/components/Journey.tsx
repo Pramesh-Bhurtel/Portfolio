@@ -2,13 +2,14 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { journey } from "@/lib/content";
-import { fadeOut, Heading, useLive } from "./shared";
+import { fadeOut, Heading, useFit, useLive } from "./shared";
 
 // Four milestones share a screen; the path carries on to the next screen as you scroll.
 const PER_SCREEN = 4;
 const SCREENS = Math.ceil(journey.length / PER_SCREEN);
-const HOLD = 90, PAN = 60; // scroll, in % of the screen, to read one screen and to reach the next
-export const JOURNEY_HEIGHT = 115 + (SCREENS - 1) * (HOLD + PAN);
+// Scroll, in % of the screen: where the second screen starts to come in, from one screen to the
+// next, the slide itself, and between two cards. The height of #experience in globals.css is set to match.
+const PACE = { wide: { first: 95, next: 150, pan: 60, gap: 17 }, tall: { first: 85, next: 118, pan: 46, gap: 13 } };
 
 // Pin positions in % of the stage. The middle stays clear for the character.
 const WIDE = [[15, 48], [31, 35], [69, 48], [85, 35]];
@@ -20,7 +21,7 @@ function tallLayout(w: number, h: number) {
   const top = 64 + w * 0.5625 + heading;
   const step = (h - top - 20) / 2;
   const y = (row: number, drop: number) => ((top + row * step + drop) / h) * 100;
-  return { pins: [[27, y(0, 0)], [73, y(0, 12)], [27, y(1, 0)], [73, y(1, 12)]], card: Math.min(w * 0.41, step - 30) };
+  return { pins: [[27, y(0, 0)], [73, y(0, 12)], [27, y(1, 0)], [73, y(1, 12)]], card: Math.min(w * 0.41, (step - 30) * 1.5), height: Math.min(w * 0.41, step - 30) };
 }
 
 /** The path as one curve through every pin, cut into the piece that each screen shows. */
@@ -44,6 +45,7 @@ function routes(pins: number[][], tall: boolean) {
 export default function Journey() {
   const root = useRef<HTMLElement>(null);
   useLive(root);
+  useFit(root, ".stop-card");
   const [tall, setTall] = useState<ReturnType<typeof tallLayout> | null>(null);
   useEffect(() => {
     const mq = matchMedia("(max-aspect-ratio: 105/100)");
@@ -64,17 +66,18 @@ export default function Journey() {
     const el = root.current!;
     const ctx = gsap.context(() => {
       // One unit is 1% of the screen height of scrolling, so the timing reads like the layout.
-      const length = JOURNEY_HEIGHT - 103 + 65;
+      const length = (el.offsetHeight / innerHeight) * 100 - 103 + 65;
+      const pace = tall ? PACE.tall : PACE.wide;
       const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: "top 65%", end: "bottom 103%", scrub: true, invalidateOnRefresh: true } });
       tl.from(el.querySelectorAll(".heading .line > *"), { yPercent: 115, rotate: 4, duration: 24, stagger: 6, ease: "power3.out" }, 0);
       const world = el.querySelector(".world");
       const stops = [...el.querySelectorAll(".stop")];
       el.querySelectorAll(".leg").forEach((leg, s) => {
-        const begin = s ? s * (HOLD + PAN) - 55 : 5;
-        if (s) tl.fromTo(world, { x: () => -(s - 1) * innerWidth }, { x: () => -s * innerWidth, duration: PAN, ease: "sine.inOut", immediateRender: false }, begin);
+        const begin = s ? pace.first + (s - 1) * pace.next : 5;
+        if (s) tl.fromTo(world, { x: () => -(s - 1) * innerWidth }, { x: () => -s * innerWidth, duration: pace.pan, ease: "sine.inOut", immediateRender: false }, begin);
         tl.fromTo(leg.querySelector("mask path"), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: s ? 100 : 72, ease: "none" }, begin);
         stops.slice(s * PER_SCREEN, (s + 1) * PER_SCREEN).forEach((stop, i) => {
-          const at = begin + (s ? 28 + i * 17 : 12 + i * 13);
+          const at = begin + (s ? 28 + i * pace.gap : 12 + i * 13);
           tl.fromTo(stop.querySelector(".pin-dot"), { scale: 0 }, { scale: 1, duration: 10, ease: "back.out(3)" }, at);
           tl.fromTo(stop.querySelector(".stop-card"), { "--in": 0, y: 70, rotateX: -50 }, { "--in": 1, y: 0, rotateX: 0, duration: 17, ease: "power3.out" }, at + 2);
         });
@@ -87,7 +90,7 @@ export default function Journey() {
 
   const legs = routes(pins, !!tall);
   return (
-    <section ref={root} id="experience" className="section" tabIndex={-1} data-inset="14" style={{ height: `${JOURNEY_HEIGHT}vh` }}>
+    <section ref={root} id="experience" className="section" tabIndex={-1} data-inset="14">
       <div className="pin journey">
         <Heading a="The path" b="so far." />
         <div className="world" style={{ width: `${SCREENS * 100}%` }}>
@@ -102,7 +105,7 @@ export default function Journey() {
               </g>
             </svg>
           ))}
-          <ol style={tall ? { "--s": `${tall.card}px` } as CSSProperties : undefined}>
+          <ol style={tall ? { "--s": `${tall.card}px`, "--h": `${tall.height}px` } as CSSProperties : undefined}>
             {journey.map((j, i) => {
               const [x, y] = pins[i % PER_SCREEN];
               return (
