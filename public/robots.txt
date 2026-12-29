@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://prameshbhurtel.com.np/sitemap.xml

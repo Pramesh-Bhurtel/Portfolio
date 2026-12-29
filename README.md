@@ -1,173 +1,23 @@
-# Pramesh Bhurtel — Portfolio
+# Pramesh Bhurtel portfolio
 
-Personal portfolio website for Pramesh Bhurtel, a Computer Science Student & Creative Content Creator based in Kathmandu, Nepal.
+    npm install
+    npm run build
+    npm start        # http://localhost:3000
+    npm run lint
+    npm run typecheck
 
-**Live:** https://prameshbhurtel.com.np/
+- `src/lib/content.ts`: all text. Projects, skills, certificates, links and dates are edited here.
+- `src/lib/frameEngine.ts`: decides which of the 240 character frames to decode and show; `stageRenderer.ts` draws them (WebGL 2, plain canvas as fallback), `frameWorker.ts` runs both away from the page.
+- `src/components/Portfolio.tsx`: the one scroll controller. Wheel, menu links, back and forward all move the page through it, and every scroll animation and the character read the same position.
+- `src/lib/pageMap.ts`: which part of the character video belongs to which section. Sections can change height without shifting the poses.
+- `src/lib/structuredData.ts`: facts for search engines, built from `content.ts`.
+- `public/frames/motion.png` and `src/lib/frameBoxes.ts`: measured from the frames (how each pair moves, where the character is). They must be regenerated if the frames change.
+- `public/frames/1280` and `public/frames/1920`: transparent WebP frames, in video order at 24 fps.
+- `public/Pramesh-Bhurtel-Resume.pdf`: the resume with the phone number removed. Not linked from the page.
 
----
+## Before deploying
 
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Framework | Vanilla HTML, CSS (ES Modules), JavaScript (ES Modules) |
-| Build tool | [Vite 5](https://vitejs.dev/) |
-| Hosting | [Cloudflare Workers Assets](https://developers.cloudflare.com/workers/static-assets/) |
-| Email | [EmailJS](https://www.emailjs.com/) (browser SDK, CDN-loaded) |
-| Analytics | Google Analytics 4 (`G-DXRBV7TEVB`) |
-| Fonts | Google Fonts — Outfit + JetBrains Mono |
-
----
-
-## Prerequisites
-
-- Node.js 18 or later
-- npm 9 or later
-- A [Cloudflare account](https://cloudflare.com) and [Wrangler CLI](https://developers.cloudflare.com/workers/wrangler/) for deployment
-
----
-
-## Local Development
-
-### 1. Clone and install
-
-```bash
-git clone https://github.com/Pramesh-Bhurtel/Portfolio.git
-cd Portfolio
-npm ci
-```
-
-### 2. Configure environment variables
-
-Copy the example file and fill in your EmailJS credentials:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env`:
-
-```
-VITE_EMAILJS_SERVICE_ID=your_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_public_key
-```
-
-> Get these values from https://dashboard.emailjs.com/  
-> — Service ID: Email Services → your service  
-> — Template ID: Email Templates → your template  
-> — Public Key: Account → API Keys (use the **public** key)
-
-### 3. Start the dev server
-
-```bash
-npm run dev
-```
-
-Opens at http://localhost:5173
-
----
-
-## Available Scripts
-
-| Script | Description |
-|---|---|
-| `npm run dev` | Start Vite development server |
-| `npm run build` | Build for production (output → `dist/`) |
-| `npm run preview` | Preview the production build locally |
-| `npm test` | Run all unit and integration tests |
-| `npm run test:watch` | Run tests in watch mode |
-| `npm run test:coverage` | Run tests with V8 coverage report |
-| `npm run validate` | Build + asset integrity check |
-| `npm run ci` | Full CI pipeline: validate + test |
-
----
-
-## Production Build
-
-```bash
-npm run build
-```
-
-Output is written to `dist/`. Verify the build:
-
-```bash
-npm run validate
-```
-
----
-
-## Deployment
-
-The site deploys to Cloudflare Workers Assets.
-
-### Prerequisites
-
-```bash
-npm install -g wrangler
-wrangler login
-```
-
-### Deploy
-
-```bash
-npm run build
-wrangler deploy
-```
-
-Configuration is in `wrangler.jsonc`. The `dist/` directory is served as static assets.
-
-### Environment variables for CI/CD
-
-If deploying from a CI environment (GitHub Actions, etc.), set these secrets:
-
-| Variable | Description |
-|---|---|
-| `VITE_EMAILJS_SERVICE_ID` | EmailJS service ID |
-| `VITE_EMAILJS_TEMPLATE_ID` | EmailJS template ID |
-| `VITE_EMAILJS_PUBLIC_KEY` | EmailJS public key |
-
----
-
-## Project Structure
-
-```
-Portfolio/
-├── index.html              # Main entry point
-├── 404.html                # Custom 404 page
-├── public/                 # Static files (copied verbatim to dist/)
-│   ├── _headers            # Cloudflare HTTP headers + CSP
-│   ├── _redirects          # Cloudflare URL redirects
-│   ├── manifest.json       # Web app manifest
-│   ├── sitemap.xml         # Sitemap
-│   ├── robots.txt          # Robots directives
-│   └── assets/
-│       └── Pramesh-Bhurtel-Resume.pdf
-├── src/
-│   ├── data/
-│   │   └── content.js      # Single source of truth for all site content
-│   ├── js/
-│   │   ├── app.js          # Main JS entry point
-│   │   └── modules/        # Feature modules
-│   └── styles/             # CSS files
-├── assets/
-│   └── images/             # Source images (WebP)
-├── tests/
-│   ├── unit/               # Unit and property-based tests
-│   ├── integration/        # Build integrity tests
-│   └── e2e/                # Journey tests (jsdom)
-├── scripts/
-│   └── validate-build.js   # Build output validator
-├── docs/
-│   └── audit-report.md     # Pre-revamp audit baseline
-├── .env.example            # Environment variable template
-├── vite.config.js          # Vite build configuration
-├── vitest.config.js        # Vitest test configuration
-└── wrangler.jsonc          # Cloudflare Workers deployment config
-```
-
----
-
-## License
-
-MIT
+- The canonical, sitemap and social links use `https://prameshbhurtel.com.np`. For another address, set `NEXT_PUBLIC_SITE_URL` at build time and edit `src/app/robots.txt` and `src/app/sitemap.xml`.
+- Frames are cached by browsers for a year. If you replace them, regenerate those two files and raise `FRAME_VERSION` in `src/lib/frameEngine.ts`.
+- Cloudflare builds and publishes every push to `main` (`npm run build`, then `wrangler deploy`). It serves the plain files in `out/`.
+- The security headers are in `next.config.ts` (for `npm start`) and `public/_headers` (for Cloudflare). Change both.
