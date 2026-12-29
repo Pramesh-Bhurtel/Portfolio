@@ -7,8 +7,10 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+# Short on purpose: while a new version spreads, a file can be missing for a moment, and browsers
+# would keep that "not found" for as long as this says.
 /_next/static/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=300
 
 /frames/*
   Cache-Control: public, max-age=31536000, immutable
