@@ -17,14 +17,19 @@ const csp = [
   "frame-ancestors 'none'",
 ].join("; ");
 
-// Cloudflare sets WORKERS_CI and serves plain files, so there the build writes them to out/.
-// Those files get their headers from public/_headers: keep both lists the same.
-const files = process.env.WORKERS_CI === "1";
-
+// On Cloudflare, files in public/ skip the Worker and get their headers from public/_headers:
+// keep both lists the same.
 const nextConfig: NextConfig = {
-  ...(files && { output: "export" }),
   poweredByHeader: false,
-  headers: files ? undefined : async () => {
+  // Short links from the first version of the site.
+  async redirects() {
+    return [
+      { source: "/github", destination: "https://github.com/Pramesh-Bhurtel", permanent: true },
+      { source: "/linkedin", destination: "https://www.linkedin.com/in/prameshbhurtel/", permanent: true },
+      { source: "/cv", destination: "/Pramesh-Bhurtel-Resume.pdf", permanent: true },
+    ];
+  },
+  async headers() {
     return [
       {
         source: "/:path*",

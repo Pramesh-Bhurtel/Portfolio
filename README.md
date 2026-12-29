@@ -19,5 +19,14 @@
 
 - The canonical, sitemap and social links use `https://prameshbhurtel.com.np`. For another address, set `NEXT_PUBLIC_SITE_URL` at build time and edit `src/app/robots.txt` and `src/app/sitemap.xml`.
 - Frames are cached by browsers for a year. If you replace them, regenerate those two files and raise `FRAME_VERSION` in `src/lib/frameEngine.ts`.
-- Cloudflare builds and publishes every push to `main` (`npm run build`, then `wrangler deploy`). It serves the plain files in `out/`.
-- The security headers are in `next.config.ts` (for `npm start`) and `public/_headers` (for Cloudflare). Change both.
+- The security headers are in `next.config.ts` and `public/_headers` (for files Cloudflare serves without the Worker). Change both.
+
+## Cloudflare Workers
+
+The site runs on a Worker named `portfolio`, built with [vinext](https://github.com/cloudflare/vinext). Settings: `wrangler.jsonc` and `vite.config.ts`.
+
+    npm run build:vinext    # build into dist/
+    npm run start:vinext    # test that build locally
+    npm run deploy:vinext   # publish dist/ to https://prameshbhurtel.com.np
+
+`run_worker_first` in `wrangler.jsonc` keeps the character frames out of the Worker. Without it every visit would cost about 250 Worker requests.

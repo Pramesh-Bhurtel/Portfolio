@@ -1,7 +1,22 @@
 {
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "portfolio",
-  "compatibility_date": "2026-04-23",
-  "observability": { "enabled": true },
-  // Written by `npm run build` when WORKERS_CI=1, which Cloudflare sets by itself.
-  "assets": { "directory": "out", "not_found_handling": "404-page" }
+  "compatibility_date": "2026-12-29",
+  "routes": [{ "pattern": "prameshbhurtel.com.np", "custom_domain": true }],
+  "main": "vinext/server/fetch-handler",
+  "assets": {
+    "directory": "dist/client",
+    "html_handling": "none",
+    "not_found_handling": "none",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/*",
+      // Plain files are free and unlimited; a visit loads 240 frames, which would use up the
+      // free plan's daily Worker requests if each one ran the Worker.
+      "!/frames/*",
+      "!/Pramesh-Bhurtel-Resume.pdf",
+      "!/_next/static/*",
+      "!/*/_next/static/*"
+    ]
+  }
 }
